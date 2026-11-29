@@ -19,6 +19,8 @@ interface Connection {
   requiresAccessCode: boolean;
 }
 
+const isPagesBuild = import.meta.env.MODE === 'pages';
+
 export function AssistantView({
   context, headline, exposedValueCents, onAddRecommendation, onOpenChecklist,
 }: AssistantViewProps) {
@@ -34,6 +36,7 @@ export function AssistantView({
   const result = assessment ?? assessLocally({ topic, context }, headline);
 
   useEffect(() => {
+    if (isPagesBuild) return;
     const controller = new AbortController();
     fetch('/api/assistant/status', { signal: controller.signal, cache: 'no-store' })
       .then(async (response) => {
@@ -54,7 +57,7 @@ export function AssistantView({
   }, []);
 
   async function consultAi() {
-    if (requestRef.current) return;
+    if (isPagesBuild || !connection?.available || requestRef.current) return;
     const controller = new AbortController();
     requestRef.current = controller;
     setPending(true);
@@ -151,7 +154,11 @@ export function AssistantView({
             </>
           ) : (
             <p className="text-sm text-slate-400" role="status">
-              {connection === null ? 'Verificando a conexão com a IA…' : 'IA indisponível. A análise local está disponível abaixo.'}
+              {isPagesBuild
+                ? 'No GitHub Pages, o assistente usa análise local.'
+                : connection === null
+                  ? 'Verificando a conexão com a IA…'
+                  : 'IA indisponível. A análise local está disponível abaixo.'}
             </p>
           )}
           {notice && <p className="text-sm text-amber-200" role="alert">{notice}</p>}

@@ -4,6 +4,8 @@ O ELEVA é um simulador de resiliência patrimonial da **NORDEN Sistemas**, para
 
 O painel mostra condições e alertas hipotéticos. O valor exposto é o valor cadastrado dos bens em risco no cenário. Use os canais oficiais da Defesa Civil para alertas e orientações em situações reais.
 
+[Abrir o ELEVA no GitHub Pages](https://da0602766-byte.github.io/eleva/). Essa versão apresenta o simulador e o assistente em modo de análise local.
+
 ## Executar
 
 Use Node.js 24 ou superior.
