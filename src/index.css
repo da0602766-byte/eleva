@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #0a1322;
+    color: #f1f5f9;
+  }
+
+  body {
+    background-color: #0a1322;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle water wave animation for 2D SVG simulator */
+@keyframes eleva-wave-shift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-60px);
+  }
+}
+
+.eleva-water-wave {
+  animation: eleva-wave-shift 3.6s linear infinite;
+}
+
+@keyframes eleva-beacon-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes eleva-critical-glow {
+  0%, 100% {
+    box-shadow: 0 0 24px rgba(239, 68, 68, 0.32), 0 0 64px rgba(220, 38, 38, 0.16), inset 0 1px 0 rgba(254, 202, 202, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 38px rgba(244, 63, 94, 0.56), 0 0 90px rgba(225, 29, 72, 0.28), inset 0 1px 0 rgba(254, 202, 202, 0.45);
+  }
+}
+
+@keyframes eleva-attention-glow {
+  0%, 100% {
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.26), 0 0 56px rgba(217, 119, 6, 0.14), inset 0 1px 0 rgba(253, 230, 138, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(251, 191, 36, 0.46), 0 0 78px rgba(217, 119, 6, 0.24), inset 0 1px 0 rgba(253, 230, 138, 0.42);
+  }
+}
+
+@keyframes eleva-light-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes eleva-cat-attention-glow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.24), inset 0 0 12px rgba(251, 191, 36, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.48), inset 0 0 18px rgba(251, 191, 36, 0.16);
+  }
+}
+
+@keyframes eleva-cat-critical-glow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(244, 63, 94, 0.30), inset 0 0 12px rgba(244, 63, 94, 0.10);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(244, 63, 94, 0.58), inset 0 0 20px rgba(244, 63, 94, 0.20);
+  }
+}
+
+.eleva-beacon-ring {
+  animation: eleva-beacon-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.eleva-glow-critical {
+  animation: eleva-critical-glow 2s ease-in-out infinite;
+}
+
+.eleva-glow-attention {
+  animation: eleva-attention-glow 2.4s ease-in-out infinite;
+}
+
+.eleva-cat-glow-attention {
+  animation: eleva-cat-attention-glow 2.2s ease-in-out infinite;
+}
+
+.eleva-cat-glow-critical {
+  animation: eleva-cat-critical-glow 1.8s ease-in-out infinite;
+}
+
+.eleva-light-sweep {
+  animation: eleva-light-sweep 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eleva-water-wave,
+  .eleva-beacon-ring,
+  .eleva-glow-critical,
+  .eleva-glow-attention,
+  .eleva-cat-glow-attention,
+  .eleva-cat-glow-critical,
+  .eleva-light-sweep {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean white-paper print layout for Section 6.8 */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+  .print-full {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ELEVA — Simulação Climática e Proteção Patrimonial",
+  "description": "Aplicação da NORDEN Sistemas para micro e pequenos negócios simularem cenários climáticos, avaliarem exposição patrimonial e organizarem ações com um assistente de IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
