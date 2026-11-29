@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'motion/react';
 import { HAIL_LABELS, SEVERITY_LABELS } from '../engine/weatherEngine';
 import type { AlertSeverity, WeatherConditions } from '../types/climate';
 
@@ -9,6 +8,7 @@ export interface WeatherEventMonitorCanvasProps {
   floorElevationM: number;
   riverAttentionM: number;
   riverCriticalM: number;
+  animationsEnabled: boolean;
 }
 
 interface Rgb {
@@ -195,10 +195,10 @@ export const WeatherEventMonitorCanvas: React.FC<WeatherEventMonitorCanvasProps>
   floorElevationM,
   riverAttentionM,
   riverCriticalM,
+  animationsEnabled,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
   const stateRef = useRef({
     weather,
     severity,
@@ -355,7 +355,7 @@ export const WeatherEventMonitorCanvas: React.FC<WeatherEventMonitorCanvasProps>
         riverCriticalM: critM,
       } = stateRef.current;
       const target = PALETTES[sev];
-      const ease = prefersReducedMotion ? 1 : 1 - Math.exp(-6.5 * dt);
+      const ease = animationsEnabled ? 1 - Math.exp(-6.5 * dt) : 1;
 
       lerpRgb(pal.skyTop, target.skyTop, ease);
       lerpRgb(pal.skyBottom, target.skyBottom, ease);
@@ -411,7 +411,7 @@ export const WeatherEventMonitorCanvas: React.FC<WeatherEventMonitorCanvasProps>
       ctx.restore();
 
       // 3. Lightning bolts & internal cloud glow
-      if (w.lightningActive && !prefersReducedMotion) {
+      if (w.lightningActive && animationsEnabled) {
         boltCooldown -= dt;
         if (boltCooldown <= 0) {
           flash = 0.34;
@@ -754,11 +754,11 @@ export const WeatherEventMonitorCanvas: React.FC<WeatherEventMonitorCanvasProps>
     const tick = () => {
       if (disposed) return;
       const now = performance.now();
-      const dt = prefersReducedMotion ? 0 : Math.min(0.08, Math.max(0.001, (now - lastTime) / 1000));
+      const dt = animationsEnabled ? Math.min(0.08, Math.max(0.001, (now - lastTime) / 1000)) : 0;
       lastTime = now;
       elapsed += dt;
       draw(dt);
-      timerId = window.setTimeout(tick, prefersReducedMotion ? 300 : 30);
+      timerId = window.setTimeout(tick, animationsEnabled ? 30 : 300);
     };
 
     tick();
@@ -768,7 +768,7 @@ export const WeatherEventMonitorCanvas: React.FC<WeatherEventMonitorCanvasProps>
       window.clearTimeout(timerId);
       ro.disconnect();
     };
-  }, [prefersReducedMotion]);
+  }, [animationsEnabled]);
 
   return (
     <div

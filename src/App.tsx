@@ -16,6 +16,7 @@ import { AlertActionModal } from './components/AlertActionModal';
 import { AlertsView } from './components/AlertsView';
 import { DashboardView } from './components/DashboardView';
 import { NotificationDrawer } from './components/NotificationDrawer';
+import { useClimateAnimations } from './components/useClimateAnimations';
 import { WeatherEventsBackdrop } from './components/WeatherEventsBackdrop';
 import { WeatherEventsOverlay } from './components/WeatherEventsOverlay';
 import type { ExpertTip } from './engine/expertTips';
@@ -77,6 +78,7 @@ const NAV_ITEMS: {
 ];
 
 export default function App() {
+  const { animationsEnabled, toggleAnimations } = useClimateAnimations();
   const initialLoad = useMemo(() => loadAppState(), []);
   const [state, setState] = useState<AppState>(initialLoad.state);
   const [section, setSection] = useState<NavSection>('dashboard');
@@ -490,11 +492,12 @@ export default function App() {
           weather={state.weather}
           severity={evaluation.severity}
           floorElevationM={state.company.floorElevationM}
+          animationsEnabled={animationsEnabled}
         />
       </div>
 
       {/* Subtle Non-Blocking Foreground Weather Overlay (keeps rain/wind/hail visible at all screen sizes) */}
-      <WeatherEventsOverlay weather={state.weather} severity={evaluation.severity} />
+      {animationsEnabled && <WeatherEventsOverlay weather={state.weather} severity={evaluation.severity} />}
 
       {/* Strict 3-Zone Top Navigation Bar */}
       <header inert={drawerOpen || actionModalOpen} className="sticky top-0 z-30 border-b border-white/12 bg-[#071222]/92 shadow-[0_4px_20px_rgba(3,9,20,0.45)]">
@@ -642,6 +645,8 @@ export default function App() {
               exposure={exposure}
               alerts={alerts}
               checklist={state.checklist}
+              animationsEnabled={animationsEnabled}
+              onToggleAnimations={toggleAnimations}
               onWeatherChange={handleWeatherChange}
               onNavigate={setSection}
               onToggleTaskDone={handleToggleTaskDone}

@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'motion/react';
 import type { AlertSeverity, WeatherConditions } from '../types/climate';
 
 export interface WeatherEventsOverlayProps {
@@ -75,7 +74,6 @@ export const WeatherEventsOverlay: React.FC<WeatherEventsOverlayProps> = ({
   severity,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
   const stateRef = useRef({ weather, severity });
 
   useEffect(() => {
@@ -83,7 +81,6 @@ export const WeatherEventsOverlay: React.FC<WeatherEventsOverlayProps> = ({
   }, [weather, severity]);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -288,9 +285,9 @@ export const WeatherEventsOverlay: React.FC<WeatherEventsOverlayProps> = ({
       window.clearTimeout(timerId);
       window.removeEventListener('resize', resize);
     };
-  }, [prefersReducedMotion]);
+  }, []);
 
-  return prefersReducedMotion ? null : (
+  return (
     <canvas
       ref={canvasRef}
       data-testid="weather-events-foreground"

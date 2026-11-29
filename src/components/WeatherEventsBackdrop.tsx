@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'motion/react';
 import type { AlertSeverity, WeatherConditions } from '../types/climate';
 
 export interface WeatherEventsBackdropProps {
   weather: WeatherConditions;
   severity: AlertSeverity;
   floorElevationM: number;
+  animationsEnabled: boolean;
   className?: string;
 }
 
@@ -282,10 +282,11 @@ export const WeatherEventsBackdrop: React.FC<WeatherEventsBackdropProps> = ({
   weather,
   severity,
   floorElevationM,
+  animationsEnabled,
   className = '',
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = !animationsEnabled;
   const stateRef = useRef({ weather, severity, floorElevationM });
 
   useEffect(() => {

@@ -40,6 +40,8 @@ interface DashboardViewProps {
   exposure: PortfolioExposureSummary;
   alerts: ClimateAlert[];
   checklist: ChecklistTask[];
+  animationsEnabled: boolean;
+  onToggleAnimations: () => void;
   onWeatherChange: (next: WeatherConditions) => void;
   onNavigate: (section: NavSection) => void;
   onToggleTaskDone: (taskId: string) => void;
@@ -79,6 +81,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   exposure,
   alerts,
   checklist,
+  animationsEnabled,
+  onToggleAnimations,
   onWeatherChange,
   onNavigate,
   onToggleTaskDone,
@@ -402,22 +406,31 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         {/* Clean Unboxed Active Events Readout */}
-        <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
-          <span className="font-semibold text-slate-400">Eventos em exibição:</span>
-          {activeEventsList.length === 0 ? (
-            <span className="text-sky-300">Condições estáveis · Nenhum evento climático severo ativo</span>
-          ) : (
-            activeEventsList.map((evt, idx) => (
-              <React.Fragment key={evt}>
-                {idx > 0 && (
-                  <span aria-hidden="true" className="text-slate-600">
-                    ·
-                  </span>
-                )}
-                <span className={style.text}>{evt}</span>
-              </React.Fragment>
-            ))
-          )}
+        <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-3 text-xs">
+          <button
+            type="button"
+            role="switch"
+            aria-label="Animações climáticas"
+            aria-checked={animationsEnabled}
+            onClick={onToggleAnimations}
+            className="inline-flex min-h-9 items-center gap-2 rounded-md border border-sky-400/35 bg-sky-500/10 px-3 py-2 font-semibold text-sky-100 hover:bg-sky-500/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400 cursor-pointer"
+          >
+            Animações climáticas
+            <span className="text-sky-300">{animationsEnabled ? 'Ativas' : 'Pausadas'}</span>
+          </button>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <span className="font-semibold text-slate-400">Eventos em exibição:</span>
+            {activeEventsList.length === 0 ? (
+              <span className="text-sky-300">Condições estáveis</span>
+            ) : (
+              activeEventsList.map((evt, idx) => (
+                <React.Fragment key={evt}>
+                  {idx > 0 && <span className="text-slate-600" aria-hidden="true">·</span>}
+                  <span className={style.text}>{evt}</span>
+                </React.Fragment>
+              ))
+            )}
+          </div>
         </div>
 
         {/* Unobstructed Realistic Animated Climate Events Canvas */}
@@ -428,6 +441,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             floorElevationM={company.floorElevationM}
             riverAttentionM={thresholds.riverAttentionM}
             riverCriticalM={thresholds.riverCriticalM}
+            animationsEnabled={animationsEnabled}
           />
         </div>
 
