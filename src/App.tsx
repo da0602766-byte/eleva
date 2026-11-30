@@ -2,8 +2,10 @@ import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useStat
 import {
   AlertTriangle,
   Bell,
+  CalendarDays,
   CheckCircle2,
   ClipboardCheck,
+  CreditCard,
   LayoutDashboard,
   Package,
   Settings,
@@ -14,7 +16,6 @@ import {
 } from 'lucide-react';
 import { AlertActionModal } from './components/AlertActionModal';
 import { AlertsView } from './components/AlertsView';
-import { DashboardView } from './components/DashboardView';
 import { NotificationDrawer } from './components/NotificationDrawer';
 import { useClimateAnimations } from './components/useClimateAnimations';
 import { WeatherEventsBackdrop } from './components/WeatherEventsBackdrop';
@@ -23,6 +24,7 @@ import type { ExpertTip } from './engine/expertTips';
 import { buildAssistantContext } from './engine/assistant';
 import { validateImportedBackup } from './engine/backup';
 import { localDateIso } from './engine/localDate';
+import { canOpenSection, loadDemoPlan, PLANS, saveDemoPlan, type PlanId } from './engine/plans';
 import { createExecutiveSeedState } from './engine/seedData';
 import {
   loadAppState,
@@ -50,11 +52,15 @@ import type {
   WeatherConditions,
   WeatherEventType,
 } from './types/climate';
+import './product.css';
 
+const DashboardView = lazy(() => import('./components/DashboardView').then(({ DashboardView }) => ({ default: DashboardView })));
 const AssetsView = lazy(() => import('./components/AssetsView').then(({ AssetsView }) => ({ default: AssetsView })));
 const AssistantView = lazy(() => import('./components/AssistantView').then(({ AssistantView }) => ({ default: AssistantView })));
 const ChecklistsView = lazy(() => import('./components/ChecklistsView').then(({ ChecklistsView }) => ({ default: ChecklistsView })));
 const SettingsView = lazy(() => import('./components/SettingsView').then(({ SettingsView }) => ({ default: SettingsView })));
+const SimulationView = lazy(() => import('./components/SimulationView').then(({ SimulationView }) => ({ default: SimulationView })));
+const PlansView = lazy(() => import('./components/PlansView').then(({ PlansView }) => ({ default: PlansView })));
 
 interface ToastItem {
   id: string;
@@ -70,10 +76,12 @@ const NAV_ITEMS: {
   icon: React.ComponentType<{ className?: string }>;
 }[] = [
   { id: 'dashboard', label: 'Painel', mobileLabel: 'Painel', icon: LayoutDashboard },
-  { id: 'assistant', label: 'Assistente', mobileLabel: 'Assistente', icon: Sparkles },
+  { id: 'simulation', label: 'Simulações', mobileLabel: 'Simulações', icon: CalendarDays },
   { id: 'alerts', label: 'Alertas', mobileLabel: 'Alertas', icon: AlertTriangle },
+  { id: 'assistant', label: 'Assistente', mobileLabel: 'Assistente', icon: Sparkles },
   { id: 'checklists', label: 'Checklists', mobileLabel: 'Checklists', icon: ClipboardCheck },
   { id: 'assets', label: 'Bens', mobileLabel: 'Bens', icon: Package },
+  { id: 'plans', label: 'Planos', mobileLabel: 'Planos', icon: CreditCard },
   { id: 'settings', label: 'Configurações', mobileLabel: 'Ajustes', icon: Settings },
 ];
 
@@ -81,7 +89,9 @@ export default function App() {
   const { animationsEnabled, toggleAnimations } = useClimateAnimations();
   const initialLoad = useMemo(() => loadAppState(), []);
   const [state, setState] = useState<AppState>(initialLoad.state);
-  const [section, setSection] = useState<NavSection>('dashboard');
+  const [plan, setPlan] = useState<PlanId>(loadDemoPlan);
+  const homeSection = plan === 'basic' ? 'alerts' : 'dashboard';
+  const [section, setSection] = useState<NavSection>(homeSection);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [actionModalOpen, setActionModalOpen] = useState(false);
   const [actionModalTitle, setActionModalTitle] = useState<string | undefined>(undefined);
@@ -91,6 +101,8 @@ export default function App() {
   const [storageError, setStorageError] = useState(initialLoad.error ?? null);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const closeActionModal = useCallback(() => setActionModalOpen(false), []);
+  const visibleNav = NAV_ITEMS.filter(({ id }) => canOpenSection(id, plan));
+  const navigate = (next: NavSection) => setSection(canOpenSection(next, plan) ? next : 'plans');
 
   const evaluation = useMemo(
     () =>
@@ -147,6 +159,7 @@ export default function App() {
         message: entry.message,
       });
       if (
+        plan === 'operations' &&
         typeof window !== 'undefined' &&
         'Notification' in window &&
         window.Notification.permission === 'granted'
@@ -158,7 +171,7 @@ export default function App() {
         }
       }
     },
-    [pushToast],
+    [plan, pushToast],
   );
 
   // Reset scroll to top when switching sections so mobile views start cleanly
@@ -187,7 +200,7 @@ export default function App() {
       prevSeverityRef.current = evaluation.severity;
       prevEventRef.current = evaluation.primaryEvent;
 
-      if (evaluation.severity === 'attention' || evaluation.severity === 'critical') {
+      if (plan !== 'basic' && (evaluation.severity === 'attention' || evaluation.severity === 'critical')) {
         setActionModalTitle(evaluation.headline);
         setActionModalOpen(true);
       }
@@ -210,6 +223,7 @@ export default function App() {
     evaluation.severity,
     evaluation.primaryEvent,
     evaluation.headline,
+    plan,
     state.thresholds.autoNotifyOnSeverityChange,
     appendNotification,
   ]);
@@ -222,6 +236,17 @@ export default function App() {
       weather: nextWeather,
     }));
   }, []);
+
+  const handlePlanChange = (nextPlan: PlanId) => {
+    const saved = saveDemoPlan(nextPlan);
+    setPlan(nextPlan);
+    const planName = PLANS.find(({ id }) => id === nextPlan)!.name;
+    pushToast({
+      severity: saved ? 'info' : 'attention',
+      title: `Plano ${planName} ativado em demonstração`,
+      message: saved ? 'Seu plano foi salvo neste navegador.' : 'O plano fica ativo durante esta sessão. O navegador bloqueou o armazenamento.',
+    });
+  };
 
   const handleSaveCompany = useCallback(
     (nextCompany: CompanyProfile) => {
@@ -377,9 +402,11 @@ export default function App() {
       title,
       message: `Verificação manual da unidade ${state.company.unitName}: rio em ${state.weather.riverLevelM.toFixed(1)} m e vento de ${Math.round(state.weather.windKmh)} km/h.`,
     });
-    setActionModalTitle(title);
-    setActionModalOpen(true);
-  }, [appendNotification, evaluation.severity, state.company.unitName, state.weather]);
+    if (plan !== 'basic') {
+      setActionModalTitle(title);
+      setActionModalOpen(true);
+    }
+  }, [appendNotification, evaluation.severity, plan, state.company.unitName, state.weather]);
 
   const handleMarkAllRead = useCallback(() => {
     setState((prev) => ({
@@ -505,7 +532,7 @@ export default function App() {
             {/* Zone 1: Brand Mark */}
             <button
               type="button"
-              onClick={() => setSection('dashboard')}
+              onClick={() => navigate(homeSection)}
               className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
             >
               <div className="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center text-slate-950 shadow-sm">
@@ -522,8 +549,8 @@ export default function App() {
             </button>
 
             {/* Zone 2: Single-Line Top-Level Navigation (Desktop) */}
-            <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-1">
-              {NAV_ITEMS.map((item) => {
+            <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+              {visibleNav.map((item) => {
                 const Icon = item.icon;
                 const active = section === item.id;
                 return (
@@ -532,7 +559,7 @@ export default function App() {
                     type="button"
                     onClick={() => setSection(item.id)}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2 xl:px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
                         ? 'bg-sky-500/18 text-sky-200 border border-sky-400/30'
                         : 'text-slate-300 hover:text-white hover:bg-white/8 border border-transparent'
@@ -564,9 +591,9 @@ export default function App() {
           {/* Mobile Single-Row Compact Navigation */}
           <nav
             aria-label="Navegação móvel"
-            className="lg:hidden border-t border-white/10 px-2 py-1.5 grid grid-cols-6 gap-1 bg-[#060f1d]/96"
+            className="lg:hidden border-t border-white/10 px-2 py-1.5 flex flex-wrap justify-center gap-1 bg-[#060f1d]/96"
           >
-            {NAV_ITEMS.map((item) => {
+            {visibleNav.map((item) => {
               const Icon = item.icon;
               const active = section === item.id;
               return (
@@ -575,7 +602,7 @@ export default function App() {
                   type="button"
                   onClick={() => setSection(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                  className={`flex flex-[0_0_calc(25%-0.25rem)] sm:flex-[1_1_0%] flex-col items-center justify-center gap-0.5 min-h-9 px-1 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
                     active ? 'bg-sky-500/20 text-sky-200' : 'text-slate-400 hover:text-white'
                   }`}
                 >
@@ -589,9 +616,11 @@ export default function App() {
 
       {/* Main Content Workspace */}
       <main inert={drawerOpen || actionModalOpen} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-14">
-          <p className="mb-4 text-xs text-slate-300">
-            <strong className="text-sky-200">Modo simulação.</strong> As condições climáticas, projeções e alertas são hipotéticos.
-          </p>
+          {section !== 'plans' && (
+            <p className="mb-4 text-xs text-slate-300">
+              <strong className="text-sky-200">Modo simulação.</strong> As condições climáticas, projeções e alertas são hipotéticos.
+            </p>
+          )}
           {storageError && (
             <p role="alert" className="mb-4 rounded-lg border border-amber-400/40 bg-[#1f160a] p-3 text-sm text-amber-100">
               {storageError}
@@ -636,6 +665,7 @@ export default function App() {
             </div>
           )}
 
+          <Suspense fallback={<p role="status" className="text-sm text-slate-300">Carregando…</p>}>
           {section === 'dashboard' && (
             <DashboardView
               company={state.company}
@@ -648,7 +678,7 @@ export default function App() {
               animationsEnabled={animationsEnabled}
               onToggleAnimations={toggleAnimations}
               onWeatherChange={handleWeatherChange}
-              onNavigate={setSection}
+              onNavigate={navigate}
               onToggleTaskDone={handleToggleTaskDone}
               onAddTipToChecklist={handleAddTipToChecklist}
               onOpenActionModal={(title) => {
@@ -664,7 +694,9 @@ export default function App() {
               thresholds={state.thresholds}
               alerts={alerts}
               notifications={state.notifications}
-              onNavigate={setSection}
+              onNavigate={navigate}
+              showOperationalActions={plan !== 'basic'}
+              allowBrowserNotifications={plan === 'operations'}
               onTriggerTestAlert={handleTriggerTestAlert}
               onMarkAllRead={handleMarkAllRead}
               onClearHistory={handleClearHistory}
@@ -672,7 +704,22 @@ export default function App() {
             />
           )}
 
-          <Suspense fallback={<p role="status" className="text-sm text-slate-300">Carregando…</p>}>
+          {section === 'simulation' && (
+            <SimulationView
+              plan={plan}
+              state={state}
+              onOpenPlans={() => navigate('plans')}
+              onApplyWeather={(nextWeather) => {
+                handleWeatherChange(nextWeather);
+                navigate('dashboard');
+              }}
+            />
+          )}
+
+          {section === 'plans' && (
+            <PlansView activePlan={plan} onChangePlan={handlePlanChange} onOpenSimulation={() => navigate('simulation')} />
+          )}
+
           {section === 'assistant' && (
             <AssistantView
               context={buildAssistantContext(state.weather, evaluation, exposure, state.checklist)}
@@ -735,7 +782,7 @@ export default function App() {
         triggerTitle={actionModalTitle}
         onClose={closeActionModal}
         onToggleTaskDone={handleToggleTaskDone}
-        onNavigate={setSection}
+        onNavigate={navigate}
       />
 
       {/* Quick Notification Drawer */}
@@ -744,7 +791,7 @@ export default function App() {
         alerts={alerts}
         notifications={state.notifications}
         onClose={closeDrawer}
-        onNavigate={setSection}
+        onNavigate={navigate}
         onMarkAllRead={handleMarkAllRead}
       />
 

@@ -27,6 +27,8 @@ interface AlertsViewProps {
   alerts: ClimateAlert[];
   notifications: NotificationEntry[];
   onNavigate: (section: NavSection) => void;
+  showOperationalActions: boolean;
+  allowBrowserNotifications: boolean;
   onTriggerTestAlert: () => void;
   onMarkAllRead: () => void;
   onClearHistory: () => void;
@@ -54,6 +56,8 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
   alerts,
   notifications,
   onNavigate,
+  showOperationalActions,
+  allowBrowserNotifications,
   onTriggerTestAlert,
   onMarkAllRead,
   onClearHistory,
@@ -98,7 +102,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
               Alertas e notificações da simulação
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl">
-              Alertas disparados automaticamente com base nos sensores ambientais, na exposição dos bens cadastrados e nos limites definidos pela sua empresa.
+              Acompanhe os avisos gerados pelo cenário simulado e pelos limites definidos para sua unidade.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -136,11 +140,16 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
               Chuva: atenção {thresholds.rainAttentionMmH} / crítico {thresholds.rainCriticalMmH} mm/h
             </span>
           </div>
-          {browserPerm !== 'unsupported' && (
+          {!allowBrowserNotifications && (
+            <span className="inline-flex items-center gap-1.5 font-semibold text-sky-300">
+              <Bell className="w-3.5 h-3.5" aria-hidden="true" /> Avisos dentro do ELEVA
+            </span>
+          )}
+          {allowBrowserNotifications && browserPerm !== 'unsupported' && (
             <button
               type="button"
               onClick={requestBrowserNotifications}
-              disabled={browserPerm === 'granted'}
+              disabled={browserPerm === 'granted' || browserPerm === 'denied'}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-300 hover:text-sky-200 disabled:text-emerald-300 disabled:cursor-default cursor-pointer"
             >
               <Bell className="w-3.5 h-3.5" aria-hidden="true" />
@@ -257,14 +266,14 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
                         </div>
                       </div>
 
-                      <button
+                      {showOperationalActions && <button
                         type="button"
                         onClick={() => onNavigate(alert.targetSection)}
                         className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/15 bg-white/8 hover:bg-white/15 text-xs font-semibold text-white transition-colors cursor-pointer"
                       >
                         {alert.actionLabel}
                         <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
+                      </button>}
                     </div>
                   </article>
                 );

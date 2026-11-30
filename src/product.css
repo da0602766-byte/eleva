@@ -1,0 +1,234 @@
+.eleva-product {
+  --eleva-surface: #0b192a;
+  --eleva-line: #263a50;
+  --eleva-muted: #b2c3d5;
+  --eleva-accent: #7dd3fc;
+}
+
+.eleva-product :is(button, a):focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
+.eleva-product-heading,
+.eleva-timeline-heading,
+.eleva-timeline-controls,
+.eleva-timeline-legend,
+.eleva-weather-location {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1rem;
+}
+
+.eleva-product-heading h1 {
+  color: white;
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+
+.eleva-product-heading p,
+.eleva-timeline-heading p {
+  color: var(--eleva-muted);
+  font-size: 0.9rem;
+  margin-top: 0.38rem;
+}
+
+.eleva-surface, .eleva-plan-card {
+  background: var(--eleva-surface);
+  border: 1px solid var(--eleva-line);
+  border-radius: 1rem;
+}
+
+.eleva-product-button, .eleva-icon-button, .eleva-segment button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 650;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.eleva-product-button, .eleva-icon-button {
+  min-height: 2.65rem;
+  border: 1px solid #36516a;
+  border-radius: 0.65rem;
+  background: #14283c;
+  color: #e8f5ff;
+  padding: 0.48rem 0.85rem;
+}
+
+.eleva-icon-button { min-width: 2.5rem; padding-inline: 0.4rem; }
+.eleva-product-button:hover, .eleva-icon-button:hover { background: #1c3850; }
+.eleva-product-button-primary { background: #53c7f8; border-color: #53c7f8; color: #071623; }
+.eleva-product-button-primary:hover { background: #8bddff; border-color: #8bddff; }
+.eleva-product :is(.eleva-product-button, .eleva-icon-button):disabled {
+  cursor: default;
+  background: #101f30;
+  border-color: var(--eleva-line);
+  color: #8fa5bb;
+}
+
+.eleva-pill {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 99rem;
+  border: 1px solid #315b74;
+  padding: 0.35rem 0.65rem;
+  color: #d4f1ff;
+  background: #102e43;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.eleva-pill-neutral { color: #d1deeb; background: #18283a; border-color: #35465d; }
+.eleva-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.eleva-plan-card { display: flex; flex-direction: column; padding: clamp(1rem, 2.4vw, 1.65rem); }
+.eleva-plan-card[data-plan='prevention'] { background: linear-gradient(155deg, #132f44, #0c1e31 61%); border-color: #437d9d; }
+.eleva-plan-card[data-plan='operations'] { background: linear-gradient(155deg, #192942, #0d1a2e 65%); }
+.eleva-plan-icon { display: grid; place-items: center; width: 2.7rem; aspect-ratio: 1; color: #bae7ff; background: #162f47; border: 1px solid #31546e; border-radius: 0.72rem; }
+.eleva-plan-card[data-plan='prevention'] .eleva-plan-icon { color: #c2f2ff; background: #1a4663; }
+.eleva-plan-card[data-plan='operations'] .eleva-plan-icon { color: #d2dcff; background: #243657; border-color: #44587a; }
+.eleva-plan-card h2 { color: white; font-size: 1.56rem; font-weight: 750; letter-spacing: -0.035em; margin-top: 1rem; }
+.eleva-plan-description { color: var(--eleva-muted); font-size: 0.87rem; min-height: 2.7rem; margin-top: 0.2rem; }
+.eleva-price { color: white; font-size: clamp(1.85rem, 3.1vw, 2.7rem); letter-spacing: -0.06em; font-weight: 790; margin-top: 0.75rem; }
+.eleva-price span { margin-inline-start: 0.35rem; font-size: 0.83rem; letter-spacing: 0; font-weight: 500; color: var(--eleva-muted); white-space: nowrap; }
+.eleva-plan-features { display: grid; gap: 0.78rem; border-top: 1px solid var(--eleva-line); padding-top: 1.15rem; margin: 1rem 0 1.7rem; color: #e2ebf4; font-size: 0.89rem; }
+.eleva-plan-features li { display: flex; align-items: flex-start; gap: 0.6rem; }
+.eleva-plan-features svg { color: var(--eleva-accent); margin-top: 0.17rem; }
+.eleva-plan-card > button { width: 100%; margin-top: auto; }
+.eleva-plan-note { padding: 1.1rem 1.3rem; }
+.eleva-plan-dialog { color: white; background: #101f32; border: 1px solid #456580; border-radius: 1rem; padding: 1.35rem; margin: auto; width: min(30rem, calc(100% - 2rem)); }
+.eleva-plan-dialog::backdrop { background: #020a14b8; backdrop-filter: blur(4px); }
+
+.eleva-segment {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.24rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  border: 1px solid var(--eleva-line);
+  border-radius: 0.78rem;
+  background: #081524;
+}
+
+.eleva-segment button {
+  min-height: 2.15rem;
+  border-radius: 0.52rem;
+  padding: 0.35rem 0.72rem;
+  color: var(--eleva-muted);
+  line-height: 1.17;
+}
+
+.eleva-segment button:hover { background: #15283e; color: white; }
+.eleva-segment button[aria-pressed='true'] { background: #1a3c56; color: #e5f6ff; box-shadow: inset 0 0 0 1px #3d6b86; }
+.eleva-weather-workspace { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr); gap: 1rem; }
+
+.eleva-weather-hero {
+  min-height: 18.5rem;
+  padding: clamp(0.95rem, 2.3vw, 1.55rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #4f6e85;
+  border-radius: 1rem;
+  background: linear-gradient(100deg, #09192dee 0%, #0b1f34ba 36%, #162b4322 100%), var(--weather-image) center 56% / cover, #13314a;
+}
+
+.eleva-weather-hero[data-weather='rain'] { --weather-image: url('/eleva-frente-chuvosa.webp'); }
+.eleva-weather-hero[data-weather='calm'] { --weather-image: url('/eleva-tempo-estavel.webp'); }
+.eleva-weather-hero[data-night='true'] { background: linear-gradient(100deg, #09192df4 0%, #09192cdb 38%, #0a183681 100%), var(--weather-image) center 56% / cover, #13314a; }
+.eleva-weather-locked { justify-content: center; }
+.eleva-hero-time { background: #0b1c2de8; border-color: #83a0b1; }
+.eleva-weather-reading { margin-block: 0.45rem 1rem; }
+.eleva-weather-reading strong { font-size: clamp(3.3rem, 6.5vw, 5.1rem); line-height: 1; font-weight: 760; letter-spacing: -0.08em; }
+.eleva-weather-reading h2 { margin-top: 0.35rem; color: white; font-size: clamp(1.15rem, 2.4vw, 1.55rem); font-weight: 700; }
+.eleva-weather-reading p { margin-top: 0.15rem; color: #e1edf7; font-size: 0.86rem; }
+.eleva-weather-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(32rem, 100%); background: #091a2bdd; border: 1px solid #5a7a91; border-radius: 0.7rem; overflow: hidden; }
+.eleva-weather-metrics > div { padding: 0.55rem clamp(0.45rem, 1.45vw, 0.85rem); }
+.eleva-weather-metrics > div + div { border-left: 1px solid #4b687d; }
+.eleva-weather-metrics dt { display: flex; align-items: center; gap: 0.38rem; font-size: 0.72rem; color: #c9dbea; }
+.eleva-weather-metrics svg { width: 0.9rem; height: 0.9rem; color: #9edbff; }
+.eleva-weather-metrics dd { color: white; font-size: clamp(1.04rem, 2.2vw, 1.27rem); font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.eleva-weather-metrics small { font-size: 0.71rem; font-weight: 550; color: #c9dbea; }
+
+.eleva-impact { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.eleva-impact h2, .eleva-timeline-heading h2 { color: white; font-size: 1.08rem; font-weight: 750; }
+.eleva-impact-summary { color: #e1ecf6; font-size: 0.88rem; line-height: 1.35; }
+.eleva-impact-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.eleva-impact-metrics > div { border-top: 1px solid var(--eleva-line); padding-top: 0.58rem; }
+.eleva-impact-metrics dt { font-size: 0.76rem; color: var(--eleva-muted); }
+.eleva-impact-metrics dd { color: white; font-size: 1.5rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.eleva-impact-metrics dd span { color: var(--eleva-muted); font-size: 0.79rem; font-weight: 550; }
+.eleva-impact-value { color: var(--eleva-muted); font-size: 0.77rem; }
+
+.eleva-severity { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; justify-self: start; border-radius: 99rem; padding: 0.22rem 0.55rem; font-size: 0.73rem; font-weight: 690; width: fit-content; background: #12322e; color: #a7f3d0; }
+.eleva-severity::before { content: ''; width: 0.36rem; height: 0.36rem; border-radius: 50%; background: currentColor; }
+.eleva-severity[data-severity='attention'] { background: #3a2b18; color: #fde4a3; }
+.eleva-severity[data-severity='critical'] { background: #432332; color: #fec3d0; }
+
+.eleva-simulation-detail { padding: clamp(0.85rem, 2vw, 1.3rem); }
+.eleva-timeline-controls { margin-block: 1rem 0.85rem; }
+.eleva-pagination { display: flex; align-items: center; gap: 0.7rem; color: var(--eleva-muted); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.eleva-pagination .eleva-icon-button { min-height: 2.12rem; min-width: 2.2rem; }
+.eleva-timeline-scroll { overflow-x: auto; padding: 0.2rem; scrollbar-color: #527898 #101f31; }
+.eleva-timeline { position: relative; min-width: 29.5rem; border-radius: 0.75rem; background: #0b1726; border: 1px solid #26394d; }
+.eleva-hour-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.eleva-temperature-line { position: absolute; left: 0; top: 3.7rem; width: 100%; height: 2.95rem; color: #f6ce85; pointer-events: none; z-index: 1; }
+.eleva-hour { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; cursor: pointer; border: 1px solid transparent; border-radius: 0.65rem; background: transparent; padding: 0.55rem 0.2rem 0.55rem; font-variant-numeric: tabular-nums; color: #c4ddf3; }
+.eleva-hour:hover { background: #152b42; }
+.eleva-hour[aria-pressed='true'] { border-color: #69bce1; background: #193951; color: #e6f7ff; }
+.eleva-hour-time, .eleva-hour-rain { font-size: 0.72rem; color: inherit; }
+.eleva-hour strong { margin-top: 2.8rem; font-size: 0.92rem; color: #fff0cb; }
+.eleva-rain-bar { height: 2.25rem; width: min(44%, 1.55rem); display: flex; align-items: end; margin-top: 0.25rem; border-bottom: 1px solid #42627a; }
+.eleva-rain-bar::after { content: ''; width: 100%; height: var(--rain); background: linear-gradient(#64d5f9, #245777); border-radius: 0.23rem 0.23rem 0 0; }
+.eleva-timeline-legend { margin-top: 0.55rem; gap: 0.45rem 1rem; }
+.eleva-timeline-legend, .eleva-timeline-legend div, .eleva-timeline-legend div span { display: flex; align-items: center; }
+.eleva-timeline-legend div { flex-wrap: wrap; gap: 0.35rem 0.9rem; }
+.eleva-timeline-legend div span { gap: 0.3rem; }
+.eleva-timeline-legend { color: var(--eleva-muted); font-size: 0.72rem; }
+
+.eleva-daily-list { display: grid; gap: 0.3rem; }
+.eleva-daily-row { display: grid; grid-template-columns: 1fr 1.35fr 1fr 0.85fr 0.75fr; align-items: center; gap: 0.5rem; border-radius: 0.6rem; border: 1px solid #26394d; padding: 0.55rem 0.65rem; color: #e4edf7; text-align: left; font-size: 0.83rem; background: #0b1726; font-variant-numeric: tabular-nums; }
+button.eleva-daily-row { cursor: pointer; }
+button.eleva-daily-row:hover { background: #142b41; }
+button.eleva-daily-row[aria-pressed='true'] { background: #193951; border-color: #69bce1; }
+.eleva-daily-labels { border-color: transparent; background: transparent; color: var(--eleva-muted); font-size: 0.73rem; font-weight: 680; padding-block: 0.12rem; }
+.eleva-day-label, .eleva-day-condition, .eleva-day-rain { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.45rem; }
+.eleva-day-label { color: var(--eleva-muted); }
+.eleva-day-label strong { color: white; }
+.eleva-day-temperatures { color: var(--eleva-muted); }
+.eleva-day-temperatures strong { color: #ffebbc; }
+
+@media (max-width: 800px) {
+  .eleva-weather-workspace { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .eleva-plan-grid { grid-template-columns: 1fr; }
+  .eleva-plan-description { min-height: 0; }
+  .eleva-plan-card h2 { margin-top: 0.65rem; }
+  .eleva-price { margin-top: 0.3rem; }
+}
+
+@media (max-width: 530px) {
+  .eleva-segment button { padding-inline: 0.55rem; font-size: 0.78rem; }
+  .eleva-weather-hero { min-height: 15.6rem; }
+  .eleva-impact { padding: 1rem; }
+  .eleva-daily-row { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.3fr) minmax(0, 0.83fr); gap: 0.4rem; }
+  .eleva-daily-labels { display: none; }
+  .eleva-day-label { display: grid; }
+  .eleva-day-rain { grid-area: 2 / 2; font-size: 0.76rem; }
+  .eleva-day-condition { flex-wrap: nowrap; font-size: 0.76rem; }
+  .eleva-day-temperatures, .eleva-daily-row .eleva-severity { justify-self: end; }
+  .eleva-daily-row .eleva-severity { grid-area: 2 / 3; font-size: 0.67rem; }
+}

@@ -8,7 +8,7 @@ export type WeatherEventType =
   | 'granizo'
   | 'tempestade';
 
-export type NavSection = 'dashboard' | 'assistant' | 'alerts' | 'checklists' | 'assets' | 'settings';
+export type NavSection = 'dashboard' | 'simulation' | 'assistant' | 'alerts' | 'checklists' | 'assets' | 'plans' | 'settings';
 
 export type AssetCategory =
   | 'equipamento'
