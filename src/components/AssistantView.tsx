@@ -94,7 +94,7 @@ export function AssistantView({
 
   return (
     <div className="space-y-5">
-      <section className="rounded-xl border border-sky-400/30 bg-[#0b1b30]/95 p-5 sm:p-6">
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <Sparkles className="size-6 shrink-0 text-sky-300" aria-hidden="true" />
           <h1 className="text-2xl font-bold text-white">Assistente ELEVA</h1>
@@ -110,7 +110,7 @@ export function AssistantView({
         </dl>
       </section>
 
-      <section className="rounded-xl border border-white/12 bg-[#081324]/95 p-5 sm:p-6">
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6">
         <form className="space-y-4" onSubmit={(event) => { event.preventDefault(); void consultAi(); }}>
           <label className="block text-sm font-semibold text-slate-200">
             O que você quer revisar?
@@ -165,7 +165,7 @@ export function AssistantView({
         </form>
       </section>
 
-      <section className="rounded-xl border border-white/12 bg-[#081324]/95 p-5 sm:p-6" aria-busy={pending}>
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6" aria-busy={pending}>
         <div aria-live="polite">
           <h2 className="text-lg font-bold text-white">{isAi ? 'Análise do Gemini' : 'Análise local'}</h2>
           <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-200">{result.interpretation}</p>

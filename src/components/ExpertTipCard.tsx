@@ -47,7 +47,7 @@ export const ExpertTipCard: React.FC<ExpertTipCardProps> = ({ onAddTipToChecklis
   return (
     <section
       aria-label="Dica do Especialista"
-      className="rounded-lg border border-white/12 bg-[#081221]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-5"
+      className="glass glass-edge rounded-3xl  p-5"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5 min-w-0">

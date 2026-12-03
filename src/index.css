@@ -1,4 +1,72 @@
 @import "tailwindcss";
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #071222;
+  --color-surface: #0b192a;
+  --color-line: #263a50;
+  --color-fg: #f1f5f9;
+  --color-accent: #53c7f8;
+
+  --animate-aurora-a: aurora-a 26s ease-in-out infinite alternate;
+  --animate-aurora-b: aurora-b 32s ease-in-out infinite alternate;
+  --animate-aurora-c: aurora-c 38s ease-in-out infinite alternate;
+  --animate-rain: rain 0.8s linear infinite;
+  --animate-hail: rain 1.4s linear infinite;
+  --animate-wave: wave 6s linear infinite;
+  --animate-wave-slow: wave 10s linear infinite reverse;
+  --animate-flash: flash 7s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-orbit: orbit 10s linear infinite;
+  --animate-shine: shine 7s ease-in-out infinite;
+
+  @keyframes aurora-a {
+    0% { transform: translate3d(-8%, -4%, 0) scale(1); }
+    100% { transform: translate3d(14%, 10%, 0) scale(1.18); }
+  }
+  @keyframes aurora-b {
+    0% { transform: translate3d(6%, 0, 0) scale(1.1); }
+    100% { transform: translate3d(-12%, 14%, 0) scale(0.92); }
+  }
+  @keyframes aurora-c {
+    0% { transform: translate3d(0, 6%, 0) scale(0.95); }
+    100% { transform: translate3d(10%, -10%, 0) scale(1.12); }
+  }
+  @keyframes rain {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes flash {
+    0%, 86%, 100% { opacity: 0; }
+    88% { opacity: 0.9; }
+    90% { opacity: 0.15; }
+    92% { opacity: 0.7; }
+    95% { opacity: 0; }
+  }
+  @keyframes ping-soft {
+    0% { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes shine {
+    0% { transform: translateX(-120%) skewX(-20deg); }
+    55%, 100% { transform: translateX(260%) skewX(-20deg); }
+  }
+}
+
+
 
 @layer base {
   :root {

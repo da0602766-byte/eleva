@@ -8,7 +8,12 @@ export function useDialogFocus(open: boolean, onClose: () => void) {
     const previous = document.activeElement;
     const scrollStyle = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    dialog.querySelector<HTMLElement>('[data-dialog-initial-focus]')?.focus();
+    const initialFocus = dialog.querySelector<HTMLElement>('[data-dialog-initial-focus], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), a[href]');
+    if (initialFocus) initialFocus.focus();
+    else {
+      dialog.tabIndex = -1;
+      dialog.focus();
+    }
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -17,7 +22,7 @@ export function useDialogFocus(open: boolean, onClose: () => void) {
       }
       if (event.key !== 'Tab') return;
       const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
-        'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), [tabindex="0"]',
+        'button:not(:disabled), a[href], input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex="0"]',
       )).filter((element) => element.getClientRects().length > 0);
       const first = controls[0];
       const last = controls.at(-1);

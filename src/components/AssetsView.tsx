@@ -230,13 +230,13 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & KPI Summary */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 sm:p-6 shadow-[0_12px_32px_rgba(3,9,20,0.42)]">
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6 ">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
               Inventário corporativo · Exposição no cenário
             </p>
-            <h1 className="mt-1 text-xl sm:text-2xl font-bold text-white">
+            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Gestão de Bens e Ativos
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl">
@@ -424,7 +424,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
 
       {/* Create / Edit Asset Form */}
       {formOpen && (
-        <section className="rounded-xl border border-sky-400/35 bg-[#0a182d]/95 p-5 shadow-[0_14px_36px_rgba(3,9,20,0.5)]">
+        <section className="glass glass-edge rounded-3xl p-5 ">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <h2 className="text-base font-bold text-white">
               {editingId ? 'Editar bem corporativo' : 'Cadastrar novo bem corporativo'}
@@ -457,7 +457,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   value={draft.name}
                   onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                   placeholder="Ex.: Compressor industrial, Estoque de insumos, Frota..."
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -468,7 +468,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   onChange={(e) =>
                     setDraft({ ...draft, category: e.target.value as AssetCategory })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 >
                   {CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -485,7 +485,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   value={draft.location}
                   onChange={(e) => setDraft({ ...draft, location: e.target.value })}
                   placeholder="Ex.: Galpão A · Piso Térreo"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -497,7 +497,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   step={1}
                   value={draft.quantity}
                   onChange={(e) => setDraft({ ...draft, quantity: e.target.value })}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -526,7 +526,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   value={draft.unitValueText}
                   onChange={(e) => setDraft({ ...draft, unitValueText: e.target.value })}
                   placeholder="Ex.: 15.000,00"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular placeholder:text-slate-500 disabled:opacity-45 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular placeholder:text-slate-500 disabled:opacity-45 focus:border-sky-400 focus:outline-none"
                 />
               </div>
 
@@ -541,7 +541,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   step={1}
                   value={draft.vulnerableHeightCm}
                   onChange={(e) => setDraft({ ...draft, vulnerableHeightCm: e.target.value })}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -555,7 +555,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                       protectionStatus: e.target.value as ProtectionStatus,
                     })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 >
                   <option value="protegido">Protegido</option>
                   <option value="monitorar">Monitorar</option>
@@ -570,7 +570,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   value={draft.owner}
                   onChange={(e) => setDraft({ ...draft, owner: e.target.value })}
                   placeholder="Ex.: Logística, TI, Frota"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -610,7 +610,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
                   value={draft.notes}
                   onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
                   placeholder="Medidas preventivas planejadas para condições seguras"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
             </div>
@@ -638,7 +638,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
       )}
 
       {/* Search, Filter & Asset List */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)]">
+      <section className="glass glass-edge rounded-3xl p-5 ">
         <div className="flex flex-col md:flex-row gap-3 pb-4 border-b border-white/10">
           <div className="relative flex-1">
             <Search
@@ -651,7 +651,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por nome, local ou responsável..."
               aria-label="Buscar bens"
-              className="w-full rounded-lg border border-white/15 bg-[#060f1d] pl-9 pr-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+              className="w-full design-input pl-9 pr-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
             />
           </div>
 
@@ -659,7 +659,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value as AssetCategory | 'all')}
             aria-label="Filtrar por categoria"
-            className="rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
           >
             <option value="all">Todas as categorias</option>
             {CATEGORIES.map((cat) => (
@@ -673,7 +673,7 @@ export const AssetsView: React.FC<AssetsViewProps> = ({
             value={riskFilter}
             onChange={(e) => setRiskFilter(e.target.value as 'all' | 'at_risk' | 'protected')}
             aria-label="Filtrar por situação de risco"
-            className="rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+            className="design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
           >
             <option value="all">Todas as situações</option>
             <option value="at_risk">Em risco no clima atual</option>

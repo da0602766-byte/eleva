@@ -1,17 +1,8 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  Bell,
-  CalendarDays,
   CheckCircle2,
-  ClipboardCheck,
-  CreditCard,
-  LayoutDashboard,
-  Package,
-  Settings,
   ShieldAlert,
-  Sparkles,
-  Waves,
   X,
 } from 'lucide-react';
 import { AlertActionModal } from './components/AlertActionModal';
@@ -52,7 +43,11 @@ import type {
   WeatherConditions,
   WeatherEventType,
 } from './types/climate';
+import { Navigation } from './components/Navigation';
+import { Atmosphere } from './components/DesignSystem';
+import { MotionConfig, motion } from 'motion/react';
 import './product.css';
+import './layout.css';
 
 const DashboardView = lazy(() => import('./components/DashboardView').then(({ DashboardView }) => ({ default: DashboardView })));
 const AssetsView = lazy(() => import('./components/AssetsView').then(({ AssetsView }) => ({ default: AssetsView })));
@@ -68,22 +63,6 @@ interface ToastItem {
   title: string;
   message: string;
 }
-
-const NAV_ITEMS: {
-  id: NavSection;
-  label: string;
-  mobileLabel: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'dashboard', label: 'Painel', mobileLabel: 'Painel', icon: LayoutDashboard },
-  { id: 'simulation', label: 'Simulações', mobileLabel: 'Simulações', icon: CalendarDays },
-  { id: 'alerts', label: 'Alertas', mobileLabel: 'Alertas', icon: AlertTriangle },
-  { id: 'assistant', label: 'Assistente', mobileLabel: 'Assistente', icon: Sparkles },
-  { id: 'checklists', label: 'Checklists', mobileLabel: 'Checklists', icon: ClipboardCheck },
-  { id: 'assets', label: 'Bens', mobileLabel: 'Bens', icon: Package },
-  { id: 'plans', label: 'Planos', mobileLabel: 'Planos', icon: CreditCard },
-  { id: 'settings', label: 'Configurações', mobileLabel: 'Ajustes', icon: Settings },
-];
 
 export default function App() {
   const { animationsEnabled, toggleAnimations } = useClimateAnimations();
@@ -101,7 +80,6 @@ export default function App() {
   const [storageError, setStorageError] = useState(initialLoad.error ?? null);
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const closeActionModal = useCallback(() => setActionModalOpen(false), []);
-  const visibleNav = NAV_ITEMS.filter(({ id }) => canOpenSection(id, plan));
   const navigate = (next: NavSection) => setSection(canOpenSection(next, plan) ? next : 'plans');
 
   const evaluation = useMemo(
@@ -240,6 +218,7 @@ export default function App() {
   const handlePlanChange = (nextPlan: PlanId) => {
     const saved = saveDemoPlan(nextPlan);
     setPlan(nextPlan);
+    if (!canOpenSection(section, nextPlan)) setSection(nextPlan === 'basic' ? 'alerts' : 'dashboard');
     const planName = PLANS.find(({ id }) => id === nextPlan)!.name;
     pushToast({
       severity: saved ? 'info' : 'attention',
@@ -509,10 +488,9 @@ export default function App() {
     });
   }, [pushToast]);
 
-  const badgeCount = unreadCount + alerts.filter((a) => a.severity === 'critical').length;
 
   return (
-    <div className="relative min-h-screen text-slate-100 overflow-x-clip">
+    <MotionConfig reducedMotion="user"><div className={`eleva-app relative min-h-screen text-slate-100 overflow-x-clip ${animationsEnabled ? '' : 'fx-paused'}`} data-severity={evaluation.severity}>
       {/* Pure Atmospheric Climate Events Backdrop (no scenery/landscape) */}
       <div className="fixed inset-0 z-0">
         <WeatherEventsBackdrop
@@ -524,100 +502,16 @@ export default function App() {
       </div>
 
       {/* Subtle Non-Blocking Foreground Weather Overlay (keeps rain/wind/hail visible at all screen sizes) */}
+      <Atmosphere severity={evaluation.severity} />
       {animationsEnabled && <WeatherEventsOverlay weather={state.weather} severity={evaluation.severity} />}
 
-      {/* Strict 3-Zone Top Navigation Bar */}
-      <header inert={drawerOpen || actionModalOpen} className="sticky top-0 z-30 border-b border-white/12 bg-[#071222]/92 shadow-[0_4px_20px_rgba(3,9,20,0.45)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            {/* Zone 1: Brand Mark */}
-            <button
-              type="button"
-              onClick={() => navigate(homeSection)}
-              className="flex items-center gap-2.5 shrink-0 cursor-pointer group"
-            >
-              <div className="w-9 h-9 rounded-lg bg-sky-500 flex items-center justify-center text-slate-950 shadow-sm">
-                <Waves className="w-5 h-5" aria-hidden="true" />
-              </div>
-              <div className="text-left">
-                <span className="block text-base font-extrabold tracking-tight text-white leading-none">
-                  ELEVA
-                </span>
-                <span className="hidden sm:block text-[11px] text-slate-400 leading-none mt-1">
-                  NORDEN Sistemas
-                </span>
-              </div>
-            </button>
-
-            {/* Zone 2: Single-Line Top-Level Navigation (Desktop) */}
-            <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-              {visibleNav.map((item) => {
-                const Icon = item.icon;
-                const active = section === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSection(item.id)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-1.5 px-2 xl:px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                      active
-                        ? 'bg-sky-500/18 text-sky-200 border border-sky-400/30'
-                        : 'text-slate-300 hover:text-white hover:bg-white/8 border border-transparent'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Zone 3: Single Primary Action Button */}
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold whitespace-nowrap transition-colors cursor-pointer shrink-0"
-            >
-              <Bell className="w-4 h-4" aria-hidden="true" />
-              <span>Notificações</span>
-              {badgeCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded bg-slate-950 text-sky-300 text-xs font-bold font-mono-tabular">
-                  {badgeCount}
-                </span>
-              )}
-            </button>
-          </div>
-
-          {/* Mobile Single-Row Compact Navigation */}
-          <nav
-            aria-label="Navegação móvel"
-            className="lg:hidden border-t border-white/10 px-2 py-1.5 flex flex-wrap justify-center gap-1 bg-[#060f1d]/96"
-          >
-            {visibleNav.map((item) => {
-              const Icon = item.icon;
-              const active = section === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSection(item.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`flex flex-[0_0_calc(25%-0.25rem)] sm:flex-[1_1_0%] flex-col items-center justify-center gap-0.5 min-h-9 px-1 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
-                    active ? 'bg-sky-500/20 text-sky-200' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
-                  <span className="leading-none">{item.mobileLabel}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </header>
+      <a href="#conteudo" className="design-skip-link">Pular para o conteúdo</a>
+      <Navigation plan={plan} section={section} severity={evaluation.severity} unreadCount={unreadCount} inert={drawerOpen || actionModalOpen} onNavigate={navigate} onOpenNotifications={() => setDrawerOpen(true)} />
 
       {/* Main Content Workspace */}
-      <main inert={drawerOpen || actionModalOpen} className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-14">
+      <main id="conteudo" tabIndex={-1} inert={drawerOpen || actionModalOpen} className="design-main relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 pb-14">
           {section !== 'plans' && (
-            <p className="mb-4 text-xs text-slate-300">
+            <p className="design-simulation-notice mb-5 text-sm text-slate-300">
               <strong className="text-sky-200">Modo simulação.</strong> As condições climáticas, projeções e alertas são hipotéticos.
             </p>
           )}
@@ -665,7 +559,7 @@ export default function App() {
             </div>
           )}
 
-          <Suspense fallback={<p role="status" className="text-sm text-slate-300">Carregando…</p>}>
+          <motion.div key={section} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }}><Suspense fallback={<p role="status" className="text-sm text-slate-300">Carregando…</p>}>
           {section === 'dashboard' && (
             <DashboardView
               company={state.company}
@@ -767,8 +661,9 @@ export default function App() {
               onClearAllData={handleClearAllData}
             />
           )}
-          </Suspense>
+          </Suspense></motion.div>
         </main>
+      <footer className="relative z-10 mx-auto max-w-7xl px-6 pb-8 text-center text-xs text-slate-400">ELEVA · NORDEN Sistemas — simulação com dados salvos neste navegador.</footer>
 
       {/* Centered Entrepreneur Action Protocol Modal (opens when alerts are emitted) */}
       <AlertActionModal
@@ -837,6 +732,6 @@ export default function App() {
           ))}
         </div>
       )}
-    </div>
+    </div></MotionConfig>
   );
 }

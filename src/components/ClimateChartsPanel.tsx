@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useId, useMemo, useState } from 'react';
 import {
   buildAssetCategoryBreakdown,
   buildHydroTrendSeries,
@@ -27,6 +27,7 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
   exposure,
 }) => {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const chartId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 
   const series = useMemo(
     () => buildHydroTrendSeries(weather, thresholds),
@@ -46,7 +47,9 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
   const padB = 30;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
-  const maxRiverScale = 6.0;
+  const maxRiverScale = Math.ceil(Math.max(6, floorElevationM + 0.5, thresholds.riverCriticalM + 0.5, ...series.map(point => point.riverM)));
+  const gridStep = maxRiverScale > 8 ? 2 : 1;
+  const riverTicks = Array.from({ length: Math.floor(maxRiverScale / gridStep) }, (_, index) => (index + 1) * gridStep);
 
   const xAt = (idx: number) => padL + (idx / Math.max(1, series.length - 1)) * plotW;
   const yRiver = (m: number) => padT + plotH - (Math.min(maxRiverScale, Math.max(0, m)) / maxRiverScale) * plotH;
@@ -103,11 +106,11 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
       className="grid grid-cols-1 lg:grid-cols-12 gap-5"
     >
       {/* Left: Hydrological Curve & Rainfall Projection Chart */}
-      <div className="lg:col-span-7 rounded-lg border border-white/12 bg-[#081221]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-5">
+      <div className="lg:col-span-7 glass glass-edge rounded-3xl  p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-white/10">
           <div>
             <h2 className="text-sm font-bold text-white tracking-tight">
-              Curva Hidrológica e Chuva (12h)
+              Curva hidrológica e chuva
             </h2>
             <p className="text-xs text-slate-400 mt-0.5">
               Série ilustrativa de −6 h a +4 h gerada a partir dos parâmetros do cenário.
@@ -133,18 +136,18 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
             aria-label={`Gráfico de tendência do nível do rio atualmente em ${weather.riverLevelM.toFixed(1)} metros e chuva em ${Math.round(weather.rainMmH)} milímetros por hora`}
           >
             <defs>
-              <linearGradient id="elevaHydroAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={`hydro-${chartId}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor={areaGradStart} />
                 <stop offset="100%" stopColor="rgba(8, 18, 33, 0)" />
               </linearGradient>
-              <linearGradient id="elevaRainBarGrad" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id={`rain-${chartId}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="rgba(125, 211, 252, 0.45)" />
                 <stop offset="100%" stopColor="rgba(56, 189, 248, 0.08)" />
               </linearGradient>
             </defs>
 
             {/* Horizontal Y-Axis Gridlines */}
-            {[1, 2, 3, 4, 5].map((m) => {
+            {riverTicks.map((m) => {
               const y = yRiver(m);
               return (
                 <g key={m}>
@@ -216,13 +219,13 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
                   width={22}
                   height={barH}
                   rx={2}
-                  fill="url(#elevaRainBarGrad)"
+                  fill={`url(#rain-${chartId})`}
                 />
               );
             })}
 
             {/* River Curve Area Fill */}
-            <path d={fullAreaPath} fill="url(#elevaHydroAreaGrad)" />
+            <path d={fullAreaPath} fill={`url(#hydro-${chartId})`} />
 
             {/* Solid Measured Curve (-6h to Agora) */}
             <path
@@ -265,6 +268,11 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
                   key={pt.label}
                   onMouseEnter={() => setHoveredIdx(idx)}
                   onMouseLeave={() => setHoveredIdx(null)}
+                  onFocus={() => setHoveredIdx(idx)}
+                  onBlur={() => setHoveredIdx(null)}
+                  tabIndex={0}
+                  role="img"
+                  aria-label={`${pt.label}: rio em ${pt.riverM.toLocaleString('pt-BR')} m e chuva em ${pt.rainMmH} mm/h`}
                   className="cursor-pointer"
                 >
                   {/* Generous invisible hit area */}
@@ -330,7 +338,7 @@ export const ClimateChartsPanel: React.FC<ClimateChartsPanelProps> = ({
       </div>
 
       {/* Right: Financial Capital Exposure Breakdown Chart */}
-      <div className="lg:col-span-5 rounded-lg border border-white/12 bg-[#081221]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-5 flex flex-col justify-between">
+      <div className="lg:col-span-5 glass glass-edge rounded-3xl  p-5 flex flex-col justify-between">
         <div className="pb-3 border-b border-white/10">
           <h2 className="text-sm font-bold text-white tracking-tight">
             Exposição Patrimonial por Categoria

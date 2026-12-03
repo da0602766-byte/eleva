@@ -179,13 +179,13 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Overall Progress */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 sm:p-6 shadow-[0_12px_32px_rgba(3,9,20,0.42)]">
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6 ">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
               Prevenção Corporativa · Evento Atual: {EVENT_TYPE_LABELS[activeWeatherEvent]}
             </p>
-            <h1 className="mt-1 text-xl sm:text-2xl font-bold text-white">
+            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Checklists de Prevenção para Empresas
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl">
@@ -263,7 +263,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
 
       {/* Create / Edit Task Form */}
       {formOpen && (
-        <section className="rounded-xl border border-sky-400/35 bg-[#0a182d]/95 p-5 shadow-[0_14px_36px_rgba(3,9,20,0.5)]">
+        <section className="glass glass-edge rounded-3xl p-5 ">
           <div className="flex items-center justify-between pb-3 border-b border-white/10">
             <h2 className="text-base font-bold text-white">
               {editingId ? 'Editar tarefa preventiva' : 'Nova tarefa preventiva'}
@@ -296,7 +296,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                   value={draft.title}
                   onChange={(e) => setDraft({ ...draft, title: e.target.value })}
                   placeholder="Ex.: Testar a vedação das barreiras antes da temporada de chuvas"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -307,7 +307,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                   value={draft.description}
                   onChange={(e) => setDraft({ ...draft, description: e.target.value })}
                   placeholder="Descreva como executar esta prevenção com segurança..."
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -318,7 +318,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                   onChange={(e) =>
                     setDraft({ ...draft, eventType: e.target.value as WeatherEventType })
                   }
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 >
                   {EVENT_TYPES.map((ev) => (
                     <option key={ev} value={ev}>
@@ -333,7 +333,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                 <select
                   value={draft.priority}
                   onChange={(e) => setDraft({ ...draft, priority: e.target.value as TaskPriority })}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 >
                   <option value="high">Alta</option>
                   <option value="medium">Média</option>
@@ -346,7 +346,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                 <select
                   value={draft.status}
                   onChange={(e) => setDraft({ ...draft, status: e.target.value as TaskStatus })}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 >
                   <option value="pending">Pendente</option>
                   <option value="in_progress">Em andamento</option>
@@ -361,7 +361,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                   value={draft.owner}
                   onChange={(e) => setDraft({ ...draft, owner: e.target.value })}
                   placeholder="Ex.: Manutenção Predial"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -371,7 +371,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                   type="date"
                   value={draft.dueDate}
                   onChange={(e) => setDraft({ ...draft, dueDate: e.target.value })}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -380,7 +380,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
                 <select
                   value={draft.assetId}
                   onChange={(e) => setDraft({ ...draft, assetId: e.target.value })}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 >
                   <option value="">Nenhum bem específico</option>
                   {assets.map((a) => (
@@ -415,7 +415,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
       )}
 
       {/* Filter Bar & Task List */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)]">
+      <section className="glass glass-edge rounded-3xl p-5 ">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-4 border-b border-white/10">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por evento climático">
             <button
@@ -451,7 +451,7 @@ export const ChecklistsView: React.FC<ChecklistsViewProps> = ({
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as TaskStatus | 'all')}
               aria-label="Filtrar tarefas por status"
-              className="rounded-lg border border-white/15 bg-[#060f1d] px-2.5 py-1.5 text-xs font-medium text-white focus:border-sky-400 focus:outline-none"
+              className="design-input px-2.5 py-1.5 text-xs font-medium text-white focus:border-sky-400 focus:outline-none"
             >
               <option value="all">Todas</option>
               <option value="pending">Pendentes</option>

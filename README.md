@@ -8,6 +8,8 @@ O painel mostra condições e alertas hipotéticos. O valor exposto é o valor c
 
 ## Executar
 
+A interface foi adaptada do layout fornecido em `eleva-projeto.zip`, com painéis de vidro, navegação responsiva, régua hidrométrica e controles de cenário. Os efeitos climáticos originais em Canvas, o inventário, os backups e o assistente foram preservados. O botão **Pausar animações** também pausa os efeitos em CSS. As imagens das simulações usam o caminho base da publicação no GitHub Pages.
+
 Use Node.js 24 ou superior.
 
 ```bash

@@ -112,11 +112,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 sm:p-6 shadow-[0_12px_32px_rgba(3,9,20,0.42)]">
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6 ">
         <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
           Edição Universal · Sem Código
         </p>
-        <h1 className="mt-1 text-xl sm:text-2xl font-bold text-white">
+        <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
           Configurações e Parâmetros de Alerta
         </h1>
         <p className="mt-1 text-sm text-slate-300 max-w-2xl">
@@ -126,7 +126,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {/* Company Profile Editor */}
-        <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)]">
+        <section className="glass glass-edge rounded-3xl p-5 ">
           <div className="flex items-center gap-2 pb-3 border-b border-white/10">
             <Building2 className="w-5 h-5 text-sky-300" aria-hidden="true" />
             <h2 className="text-base font-bold text-white">Perfil da Empresa e Unidade</h2>
@@ -143,7 +143,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     setCompanyDraft({ ...companyDraft, name: e.target.value });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -156,7 +156,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     setCompanyDraft({ ...companyDraft, unitName: e.target.value });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -169,7 +169,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     setCompanyDraft({ ...companyDraft, segment: e.target.value });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -182,7 +182,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     setCompanyDraft({ ...companyDraft, city: e.target.value });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -196,7 +196,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     setCompanyDraft({ ...companyDraft, state: e.target.value.toUpperCase() });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white uppercase focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white uppercase focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -211,7 +211,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     setCompanyDraft({ ...companyDraft, contingencyLead: e.target.value });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -232,7 +232,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setCompanySavedMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
             </div>
@@ -255,7 +255,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </section>
 
         {/* Alert Thresholds Editor */}
-        <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)]">
+        <section className="glass glass-edge rounded-3xl p-5 ">
           <div className="flex items-center gap-2 pb-3 border-b border-white/10">
             <Sliders className="w-5 h-5 text-amber-300" aria-hidden="true" />
             <h2 className="text-base font-bold text-white">Parâmetros e Limites de Alerta</h2>
@@ -284,7 +284,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setThresholdMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -303,7 +303,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setThresholdMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -322,7 +322,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setThresholdMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -341,7 +341,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setThresholdMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -360,7 +360,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setThresholdMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
 
@@ -379,7 +379,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     });
                     setThresholdMsg(null);
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060f1d] px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
+                  className="mt-1.5 w-full design-input px-3 py-2 text-sm text-white font-mono-tabular focus:border-sky-400 focus:outline-none"
                 />
               </label>
             </div>
@@ -436,7 +436,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* Data Backup, Portability & Reset */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)]">
+      <section className="glass glass-edge rounded-3xl p-5 ">
         <h2 className="text-base font-bold text-white">Dados, Backup e Restauração</h2>
         <p className="mt-1 text-xs text-slate-300">
           Todos os cadastros ficam salvos automaticamente no navegador. Exporte cópias de segurança ou restaure o cenário executivo de demonstração.

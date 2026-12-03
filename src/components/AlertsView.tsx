@@ -92,13 +92,13 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="rounded-xl border border-white/12 bg-[#091628]/90 p-5 sm:p-6 shadow-[0_12px_32px_rgba(3,9,20,0.42)]">
+      <section className="glass glass-edge rounded-3xl p-5 sm:p-6 ">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-sky-300">
               Nível no cenário: {SEVERITY_LABELS[evaluation.severity]}
             </p>
-            <h1 className="mt-1 text-xl sm:text-2xl font-bold text-white">
+            <h1 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-white">
               Alertas e notificações da simulação
             </h1>
             <p className="mt-1 text-sm text-slate-300 max-w-2xl">
@@ -165,7 +165,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Live Active Alerts */}
-        <section className="xl:col-span-7 rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)]">
+        <section className="xl:col-span-7 glass glass-edge rounded-3xl p-5 ">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-white/10">
             <div>
               <h2 className="text-base font-bold text-white">
@@ -283,7 +283,7 @@ export const AlertsView: React.FC<AlertsViewProps> = ({
         </section>
 
         {/* Recent Event & Notification History */}
-        <section className="xl:col-span-5 rounded-xl border border-white/12 bg-[#091628]/90 p-5 shadow-[0_10px_28px_rgba(3,9,20,0.4)] flex flex-col">
+        <section className="xl:col-span-5 glass glass-edge rounded-3xl p-5  flex flex-col">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
             <div>
               <h2 className="text-base font-bold text-white flex items-center gap-2">

@@ -144,8 +144,8 @@
   background: linear-gradient(100deg, #09192dee 0%, #0b1f34ba 36%, #162b4322 100%), var(--weather-image) center 56% / cover, #13314a;
 }
 
-.eleva-weather-hero[data-weather='rain'] { --weather-image: url('/eleva-frente-chuvosa.webp'); }
-.eleva-weather-hero[data-weather='calm'] { --weather-image: url('/eleva-tempo-estavel.webp'); }
+.eleva-weather-hero[data-weather='rain'] { --weather-image: url('../public/images/river-rain.jpg'); }
+.eleva-weather-hero[data-weather='calm'] { --weather-image: url('../public/images/river-calm.jpg'); }
 .eleva-weather-hero[data-night='true'] { background: linear-gradient(100deg, #09192df4 0%, #09192cdb 38%, #0a183681 100%), var(--weather-image) center 56% / cover, #13314a; }
 .eleva-weather-locked { justify-content: center; }
 .eleva-hero-time { background: #0b1c2de8; border-color: #83a0b1; }
